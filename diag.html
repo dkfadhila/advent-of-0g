@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><body><input id=key type=password placeholder=key style=width:400px><button id=go>Test</button><pre id=o></pre><script>
+const o=document.getElementById('o');
+async function t(name,url,opts){ try{ const r=await fetch(url,opts); o.textContent+=name+': '+r.status+' '+(await r.text()).slice(0,200)+'\n'; }catch(e){ o.textContent+=name+': ERR '+e.message+'\n'; } }
+document.getElementById('go').onclick=async()=>{ o.textContent=''; const k=document.getElementById('key').value.trim(); const body=JSON.stringify({model:'0gm-2.0',messages:[{role:'user',content:'Say hi'}],max_tokens:5});
+await t('GET models','https://router-api.0g.ai/v1/models');
+await t('POST textplain noauth','https://router-api.0g.ai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'text/plain'},body});
+await t('POST json auth noheader','https://router-api.0g.ai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body});
+await t('POST json auth header','https://router-api.0g.ai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k,'X-0G-Source-Id':'advent-of-0g'},body});
+o.textContent+='DONE'; };
+</script></body>
