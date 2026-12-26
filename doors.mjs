@@ -47,7 +47,7 @@ function notes() {
   const acts = ['open on the strongest frame','cut on the beat','hold one quiet beat before the reveal','repeat the motif with a twist','end on a question the comments can answer','show the process, not only the result','keep one idea per shot','let typography carry the emotion','grade for skin tones first','write the caption before rendering'];
   let s = "# Kai's memory notes - Tirta, vektriLO and the AI video creator playbook\n\nTirta is an AI video creator based in Singapore making cinematic and anime videos with speed ramping and kinetic typography. He comes from web3 storytelling, joins creator partner programs, and won the AZ8 x Kling Silver Prize. He is building vektriLO, still a prototype, and exploring AI agents with long-term memory. His Christmas wish, made on 26 December 2026: in 2027, land bigger brand collaborations and ship a product people actually use, without losing the fun of making weird, beautiful videos. Kai is his Advent of 0G agent: a Christmas helper and creator copilot.\n\n";
   let ch = 0;
-  while (s.length < 320000) {
+  while (s.length < 960000) {
     ch++;
     const t = topics[ch % topics.length], t2 = topics[(ch * 7 + 3) % topics.length];
     s += '## Chapter ' + ch + ': ' + t + ' (playbook entry ' + ch + ')\n\n';
