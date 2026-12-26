@@ -16,7 +16,7 @@ const QUESTIONS = [
   'Thanks Kai. Remember this plan for tomorrow.'
 ];
 
-async function call(messages, maxTokens = 700) {
+async function call(messages, maxTokens = 2500) {
   const at = new Date().toISOString();
   let res;
   try {
@@ -92,11 +92,11 @@ async function main() {
   msgs.push({ role: 'user', content: closing });
   const est = Math.round(msgs.reduce((n, m) => n + m.content.length, 0) / 4);
   console.log('Door III: ' + parts + ' parts, ' + doc.length + ' note characters, ~' + est + ' estimated prompt tokens, sending...');
-  const r3 = await call(msgs, 512);
+  const r3 = await call(msgs, 4096);
   console.log('Door III done. ' + usageLine(r3.usage));
   console.log('Recall: asking Kai what the wish was...');
   const recallQ = 'What was my Christmas wish, and what am I building?';
-  const rec = await call([{ role: 'system', content: SYS }, ...log, { role: 'user', content: recallQ }], 512);
+  const rec = await call([{ role: 'system', content: SYS }, ...log, { role: 'user', content: recallQ }], 2500);
   console.log('Recall done. ' + usageLine(rec.usage));
   const md3 = header("Door III - The Library: Kai's long-term memory", r3)
     + "- Notes saved: Kai's memory - Tirta's Christmas wish, creator playbook and project notes (" + doc.length + ' characters in ' + parts + ' parts of ~16,000 characters, plus the Door I-II log)\n'
